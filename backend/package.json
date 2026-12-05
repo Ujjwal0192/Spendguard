@@ -1,0 +1,32 @@
+{
+  "name": "spendguard-backend",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:apply": "node scripts/db.mjs apply",
+    "db:reset": "node scripts/db.mjs reset",
+    "seed": "node scripts/seed.mjs",
+    "seed:bench": "node scripts/seed.mjs --rows 50000",
+    "test": "node --test --test-concurrency=1 \"tests/*.test.mjs\"",
+    "explain": "node scripts/explain.mjs",
+    "benchmark": "node scripts/benchmark.mjs --rows 50000 --runs 3"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.26.6",
+    "zod": "^4.6.7"
+  }
+}
