@@ -1,0 +1,21 @@
+export const STATUS = Object.freeze({
+  DRAFT: 'DRAFT',
+  PENDING_MANAGER: 'PENDING_MANAGER',
+  FLAGGED: 'FLAGGED',
+  PENDING_FINANCE: 'PENDING_FINANCE',
+  APPROVED: 'APPROVED',
+  REIMBURSED: 'REIMBURSED',
+  REJECTED: 'REJECTED',
+});
+
+const allowedMoves = {
+  DRAFT: ['PENDING_MANAGER', 'FLAGGED'],
+  PENDING_MANAGER: ['APPROVED', 'PENDING_FINANCE', 'REJECTED'],
+  FLAGGED: ['APPROVED', 'PENDING_FINANCE', 'REJECTED'],
+  PENDING_FINANCE: ['APPROVED', 'REJECTED'],
+  APPROVED: ['REIMBURSED'],
+  REIMBURSED: [],
+  REJECTED: [],
+};
+
+export const canMove = (from, to) => allowedMoves[from]?.includes(to) ?? false;
